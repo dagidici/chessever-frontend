@@ -209,7 +209,7 @@ class _TwicContentsScreenState extends ConsumerState<TwicContentsScreen> {
 
     return Container(
       padding: EdgeInsets.only(top: topPadding + 8.h, bottom: 6.h),
-      decoration:  BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -257,7 +257,7 @@ class _TwicContentsScreenState extends ConsumerState<TwicContentsScreen> {
           Opacity(
             opacity: 0.8,
             child: Text(
-              'TWIC Database',
+              'ChessEver',
               style: AppTypography.textMdMedium.copyWith(
                 fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
@@ -568,7 +568,7 @@ class _TwicContentsScreenState extends ConsumerState<TwicContentsScreen> {
     return Skeletonizer(
       enabled: true,
       ignoreContainers: true,
-      effect:  ShimmerEffect(
+      effect: ShimmerEffect(
         baseColor: context.colors.surfaceRecessed,
         highlightColor: Color(0xFF48484E),
         duration: Duration(milliseconds: 1200),
@@ -670,7 +670,7 @@ class _TwicContentsScreenState extends ConsumerState<TwicContentsScreen> {
         child: Skeletonizer(
           enabled: true,
           ignoreContainers: true,
-          effect:  ShimmerEffect(
+          effect: ShimmerEffect(
             baseColor: context.colors.surfaceRecessed,
             highlightColor: Color(0xFF48484E),
             duration: Duration(milliseconds: 1200),
@@ -835,13 +835,17 @@ class _TwicContentsScreenState extends ConsumerState<TwicContentsScreen> {
                     child: Container(
                       padding: EdgeInsets.all(4.w),
                       decoration: BoxDecoration(
-                        color: context.colors.textPrimary.withValues(alpha: 0.08),
+                        color: context.colors.textPrimary.withValues(
+                          alpha: 0.08,
+                        ),
                         borderRadius: BorderRadius.circular(6.br),
                       ),
                       child: Icon(
                         Icons.close_rounded,
                         size: 14.ic,
-                        color: context.colors.textPrimary.withValues(alpha: 0.6),
+                        color: context.colors.textPrimary.withValues(
+                          alpha: 0.6,
+                        ),
                       ),
                     ),
                   ),

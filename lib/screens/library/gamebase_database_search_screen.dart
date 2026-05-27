@@ -55,8 +55,10 @@ class _GamebaseDatabaseSearchScreenState
           ),
         ),
         title: Text(
-          'TWIC Database',
-          style: AppTypography.textLgBold.copyWith(color: context.colors.textPrimary),
+          'ChessEver',
+          style: AppTypography.textLgBold.copyWith(
+            color: context.colors.textPrimary,
+          ),
         ),
       ),
       body: Center(
@@ -187,17 +189,24 @@ class _SearchBar extends StatelessWidget {
         decoration: BoxDecoration(
           color: context.colors.surface,
           borderRadius: BorderRadius.circular(12.br),
-          border: Border.all(color: context.colors.textPrimary.withValues(alpha: 0.08)),
+          border: Border.all(
+            color: context.colors.textPrimary.withValues(alpha: 0.08),
+          ),
         ),
         child: Row(
           children: [
-            Icon(Icons.search, color: context.colors.textPrimary.withValues(alpha: 0.7)),
+            Icon(
+              Icons.search,
+              color: context.colors.textPrimary.withValues(alpha: 0.7),
+            ),
             SizedBox(width: 10.w),
             Expanded(
               child: TextField(
                 controller: controller,
                 focusNode: focusNode,
-                style: AppTypography.textSmRegular.copyWith(color: context.colors.textPrimary),
+                style: AppTypography.textSmRegular.copyWith(
+                  color: context.colors.textPrimary,
+                ),
                 onChanged: onChanged,
                 decoration: InputDecoration(
                   isDense: true,
@@ -240,13 +249,18 @@ class _SearchBar extends StatelessWidget {
                     color:
                         hasActiveFilters
                             ? kPrimaryColor.withValues(alpha: 0.55)
-                            : context.colors.textPrimary.withValues(alpha: 0.08),
+                            : context.colors.textPrimary.withValues(
+                              alpha: 0.08,
+                            ),
                   ),
                 ),
                 child: Icon(
                   Icons.tune_rounded,
                   size: 18.ic,
-                  color: hasActiveFilters ? kPrimaryColor : context.colors.textPrimary,
+                  color:
+                      hasActiveFilters
+                          ? kPrimaryColor
+                          : context.colors.textPrimary,
                 ),
               ),
             ),
@@ -515,7 +529,9 @@ class _PaginationBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.surface,
         border: Border(
-          top: BorderSide(color: context.colors.textPrimary.withValues(alpha: 0.06)),
+          top: BorderSide(
+            color: context.colors.textPrimary.withValues(alpha: 0.06),
+          ),
         ),
       ),
       child: Row(
@@ -632,7 +648,9 @@ class _InlineError extends StatelessWidget {
       ),
       child: Text(
         message,
-        style: AppTypography.textSmRegular.copyWith(color: context.colors.textPrimary),
+        style: AppTypography.textSmRegular.copyWith(
+          color: context.colors.textPrimary,
+        ),
       ),
     );
   }
@@ -659,7 +677,9 @@ class _ErrorState extends StatelessWidget {
             SizedBox(height: 12.h),
             Text(
               'Something went wrong',
-              style: AppTypography.textMdMedium.copyWith(color: context.colors.textPrimary),
+              style: AppTypography.textMdMedium.copyWith(
+                color: context.colors.textPrimary,
+              ),
             ),
             SizedBox(height: 6.h),
             Text(

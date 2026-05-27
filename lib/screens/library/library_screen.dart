@@ -123,7 +123,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           SnackBar(
             content: Text(
               'Could not open file picker: $e2',
-              style:  TextStyle(color: context.colors.textPrimary),
+              style: TextStyle(color: context.colors.textPrimary),
             ),
             backgroundColor: kRedColor.withValues(alpha: 0.9),
             behavior: SnackBarBehavior.floating,
@@ -349,9 +349,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                 // CSS: 36x36, bg #262626, radius 10px
                                 KeyedSubtree(
                                   key: e2eKey(E2eIds.libraryCreateFolderButton),
-                                  child: _PlusButton(
-                                    onTap: _handlePlusButton,
-                                  ),
+                                  child: _PlusButton(onTap: _handlePlusButton),
                                 ),
                               ],
                             )
@@ -472,7 +470,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   }
 
   Widget _buildFoldersSliver(List<LibraryFolder> folders) {
-    // Prepend TWIC to the list — always on top
+    // Prepend TWIC database card to the list — always on top
     final allFolders = [kTwicFolder, ...folders];
     final filteredFolders = _filterFolders(allFolders);
 
@@ -727,7 +725,11 @@ class _PlusButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(10.br),
         ),
         child: Center(
-          child: Icon(Icons.add, size: 20.sp, color: context.colors.textPrimary),
+          child: Icon(
+            Icons.add,
+            size: 20.sp,
+            color: context.colors.textPrimary,
+          ),
         ),
       ),
     );
@@ -834,7 +836,8 @@ class _LibraryBackgroundDecoration extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: isLight ? context.colors.divider : context.colors.surfaceRecessed,
+        color:
+            isLight ? context.colors.divider : context.colors.surfaceRecessed,
         borderRadius: _getCornerRadius(row, col, gridSize, 6.br),
       ),
     );
@@ -903,7 +906,7 @@ class _LibraryFolderLoadingCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  isFeatured ? 'TWIC Database' : 'Opening Preparation',
+                  isFeatured ? 'ChessEver' : 'Opening Preparation',
                   style: AppTypography.textSmMedium.copyWith(
                     color: context.colors.textPrimary,
                   ),
@@ -912,7 +915,7 @@ class _LibraryFolderLoadingCard extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  isFeatured ? '4.5 million master games' : '124 saved games',
+                  isFeatured ? '4.5 million games' : '124 saved games',
                   style: AppTypography.textXsRegular.copyWith(
                     color: const Color(0xFFA1A1A1),
                     height: 16 / 12,
@@ -928,4 +931,3 @@ class _LibraryFolderLoadingCard extends StatelessWidget {
     );
   }
 }
-
