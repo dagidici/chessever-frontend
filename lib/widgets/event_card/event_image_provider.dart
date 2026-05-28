@@ -36,15 +36,12 @@ final eventImageProvider =
         return EventImageData(imageUrl: tour.image);
       }
 
-      // No image - try to get country from location or player federations
-      String? countryCode = _extractCountryFromLocation(tour.info.location);
-
-      // If no location, try to find dominant player federation
-      if (countryCode == null && tour.players.isNotEmpty) {
-        countryCode = _getDominantFederation(tour.players);
-      }
-
-      return EventImageData(fallbackCountryCode: countryCode);
+      return EventImageData(
+        fallbackCountryCode: resolveFallbackCountryCode(
+          location: tour.info.location,
+          players: tour.players,
+        ),
+      );
     } catch (e) {
       debugPrint(
         '[EventImageProvider] Error fetching image for $groupBroadcastId: $e',
@@ -53,6 +50,21 @@ final eventImageProvider =
     }
   },
 );
+
+/// Resolves the country code used for event/tournament image placeholders.
+///
+/// Location wins first; if it cannot be parsed, fall back to a dominant player
+/// federation when more than half of players with a federation share it.
+String? resolveFallbackCountryCode({String? location, List players = const []}) {
+  final countryCode = _extractCountryFromLocation(location);
+  if (countryCode != null) return countryCode;
+
+  if (players.isNotEmpty) {
+    return _getDominantFederation(players);
+  }
+
+  return null;
+}
 
 /// Extracts a 2-letter country code from location string
 String? _extractCountryFromLocation(String? location) {

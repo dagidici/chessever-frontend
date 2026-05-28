@@ -5,10 +5,10 @@ import 'package:chessever2/screens/tour_detail/provider/tour_detail_screen_provi
 import 'package:chessever2/theme/app_theme.dart';
 import 'package:chessever2/utils/app_typography.dart';
 import 'package:chessever2/utils/location_service_provider.dart';
-import 'package:chessever2/utils/png_asset.dart';
 import 'package:chessever2/utils/responsive_helper.dart';
 import 'package:chessever2/utils/svg_asset.dart';
 import 'package:chessever2/utils/url_launcher_provider.dart';
+import 'package:chessever2/widgets/event_card/event_image_provider.dart';
 import 'package:chessever2/widgets/heroine/no_padding_fade_shuttle_builder.dart';
 import 'package:chessever2/widgets/logo_pattern_fallback.dart';
 import 'package:chessever2/widgets/svg_widget.dart';
@@ -224,25 +224,37 @@ class _AboutTourScreenState extends ConsumerState<AboutTourScreen> {
         fadeInDuration: const Duration(milliseconds: 300),
         fadeOutDuration: const Duration(milliseconds: 200),
         alignment: Alignment.topCenter,
-        placeholder: (context, url) => _buildHeroPlaceholder(),
-        errorWidget: (context, url, error) => _buildHeroError(),
+        placeholder: (context, url) => _buildHeroPlaceholder(aboutModel),
+        errorWidget: (context, url, error) => _buildHeroPlaceholder(aboutModel),
       );
     }
 
-    return _buildHeroPlaceholder();
+    return _buildHeroPlaceholder(aboutModel);
   }
 
-  Widget _buildHeroPlaceholder() {
-    return Container(
-      height: 240.h,
-      color: kLightBlack,
-      alignment: Alignment.center,
-      child: Image.asset(
-        PngAsset.premiumIcon,
-        height: 100.h,
-        fit: BoxFit.contain,
-      ),
+  Widget _buildHeroPlaceholder(AboutTourModel aboutModel) {
+    final countryCode = resolveFallbackCountryCode(
+      location: aboutModel.location,
+      players: aboutModel.players,
     );
+
+    if (countryCode != null && countryCode.isNotEmpty) {
+      return Container(
+        height: 240.h,
+        color: kLightBlack,
+        alignment: Alignment.center,
+        child: SizedBox(
+          width: 120.w,
+          height: 80.h,
+          child: CountryFlag.fromCountryCode(
+            countryCode,
+            shape: const RoundedRectangle(12),
+          ),
+        ),
+      );
+    }
+
+    return _buildHeroError();
   }
 
   Widget _buildHeroError() {
@@ -305,7 +317,6 @@ class _TitleDescWidget extends StatelessWidget {
   const _TitleDescWidget({
     required this.title,
     required this.description,
-    super.key,
   });
 
   final String title;
@@ -335,7 +346,6 @@ class _CountryFlag extends StatelessWidget {
     required this.title,
     required this.flag,
     required this.description,
-    super.key,
   });
 
   final String title;
