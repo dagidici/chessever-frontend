@@ -8,6 +8,7 @@ import 'package:chessever2/utils/app_typography.dart';
 import 'package:chessever2/utils/haptic_feedback_service.dart';
 import 'package:chessever2/utils/responsive_helper.dart';
 import 'package:chessever2/utils/svg_asset.dart';
+import 'package:chessever2/widgets/hamburger_menu/delete_account_dialog.dart';
 import 'package:chessever2/widgets/svg_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -142,6 +143,20 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   onTap: () => _toggle(SettingsSection.notification),
                   child: NotificationSettingsBody(trackPersist: _trackPersist),
                 ),
+                SizedBox(height: 28.h),
+                _DestructiveSettingsAction(
+                  title: 'Delete account',
+                  subtitle: 'Permanently remove your account and data',
+                  leading: Icon(
+                    Icons.delete_forever_rounded,
+                    color: context.colors.danger,
+                    size: 22.ic,
+                  ),
+                  onTap: () {
+                    HapticFeedbackService.heavy();
+                    showDeleteAccountDialog(context);
+                  },
+                ),
               ],
             ),
           ),
@@ -192,14 +207,14 @@ class _CollapsibleSection extends StatelessWidget {
                 ),
               ]
             : context.isLightTheme
-                ? [
-                    BoxShadow(
-                      color: context.colors.shadow,
-                      blurRadius: 8,
-                      offset: const Offset(0, 1),
-                    ),
-                  ]
-                : null,
+            ? [
+                BoxShadow(
+                  color: context.colors.shadow,
+                  blurRadius: 8,
+                  offset: const Offset(0, 1),
+                ),
+              ]
+            : null,
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20.br),
@@ -306,6 +321,94 @@ class _CollapsibleSection extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DestructiveSettingsAction extends StatelessWidget {
+  const _DestructiveSettingsAction({
+    required this.title,
+    required this.subtitle,
+    required this.leading,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final Widget leading;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final danger = context.colors.danger;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18.br),
+        splashColor: danger.withValues(alpha: 0.08),
+        highlightColor: danger.withValues(alpha: 0.04),
+        child: Container(
+          decoration: BoxDecoration(
+            color: context.colors.surface,
+            borderRadius: BorderRadius.circular(18.br),
+            border: Border.all(color: danger.withValues(alpha: 0.32)),
+          ),
+          padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 14.sp),
+          child: Row(
+            children: [
+              Container(
+                width: 40.w,
+                height: 40.h,
+                decoration: BoxDecoration(
+                  color: danger.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12.br),
+                  border: Border.all(color: danger.withValues(alpha: 0.24)),
+                ),
+                child: Center(
+                  child: SizedBox.square(
+                    dimension: 22.ic,
+                    child: FittedBox(fit: BoxFit.contain, child: leading),
+                  ),
+                ),
+              ),
+              SizedBox(width: 14.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AppTypography.textMdMedium.copyWith(
+                        color: danger,
+                        fontSize: 14.f,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(height: 2.h),
+                    Text(
+                      subtitle,
+                      style: AppTypography.textSmRegular.copyWith(
+                        color: context.colors.textTertiary,
+                        fontSize: 11.f,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: danger.withValues(alpha: 0.75),
+                size: 24.ic,
+              ),
+            ],
+          ),
         ),
       ),
     );
